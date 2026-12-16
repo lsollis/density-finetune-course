@@ -1,0 +1,37 @@
+# Training setting: fine-tune convolutional block 5 and the two fully connected layers with a falling learning rate.
+#
+# A copy of `conv5-and-fc.toml` with `name` changed, `epochs` set to 200, and the four entries of
+# the schedule added; a test checks this. The rate starts at 10^-5. After each epoch the
+# validation cross-entropy is compared with the lowest so far; after 4 epochs in a row
+# without a strictly lower value the rate is halved and the count starts again. The rate
+# never falls below 10^-7. Checkpoint selection and early stopping (10 epochs without
+# improvement) are as in the original file. Used in the second round of training, whose
+# settings were fixed before any of its runs started.
+# Every entry is written out on purpose: the loss, class weighting, exams used, selection
+# criterion, and stopping rule all change what is estimated, so none is left to a default.
+
+name = "conv5-and-fc-plateau"
+variant = "conv5-and-fc"
+seeds = [1, 2, 3]
+
+optimizer = "adam"
+learning_rate = 1e-5
+batch_size = 4
+epochs = 200
+
+input_noise_sd = 0.01
+dropout = 0.2
+crop_shift_max = 100
+
+loss = "cross-entropy"
+class_weighting = "none"
+exams_used = "implant exams"
+
+validation_criterion = "cross-entropy"
+stop_after_epochs_without_improvement = 10
+
+# The falling rate: reduce-on-plateau on the validation cross-entropy.
+lr_schedule = "reduce-on-plateau"
+lr_factor = 0.5
+lr_patience = 3
+lr_min = 1e-7

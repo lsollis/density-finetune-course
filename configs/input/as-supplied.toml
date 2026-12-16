@@ -1,0 +1,13 @@
+# Input setting for images that are already oriented and already exactly the model's input
+# size (2600 high by 2000 wide), such as the public sample exam of the NYU repository.
+# Nothing is flipped, cropped, or padded.
+
+name = "as-supplied"
+image_source = "the public sample exam of the upstream repository"
+image_mode = "L"
+value_bits = 8
+limitation = ""
+flip_views = []
+crop_horizontal = "left"
+smaller_image = "not scorable"
+standardize = "after crop"

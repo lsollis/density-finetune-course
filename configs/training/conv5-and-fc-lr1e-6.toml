@@ -1,0 +1,28 @@
+# Training setting: fine-tune convolutional block 5 and the two fully connected layers at learning rate 10^-6.
+#
+# A copy of `conv5-and-fc.toml` with only `name` and `learning_rate` changed; a test checks this.
+# Part of the learning-rate comparison over {10^-5, 10^-6, 10^-7}. The set of rates was fixed
+# before any training result was read. For each variant the rate is chosen on seed 1 by the
+# validation cross-entropy at the chosen epoch.
+# Every entry is written out on purpose: the loss, class weighting, exams used, selection
+# criterion, and stopping rule all change what is estimated, so none is left to a default.
+
+name = "conv5-and-fc-lr1e-6"
+variant = "conv5-and-fc"
+seeds = [1, 2, 3]
+
+optimizer = "adam"
+learning_rate = 1e-6
+batch_size = 4
+epochs = 100
+
+input_noise_sd = 0.01
+dropout = 0.2
+crop_shift_max = 100
+
+loss = "cross-entropy"
+class_weighting = "none"
+exams_used = "implant exams"
+
+validation_criterion = "cross-entropy"
+stop_after_epochs_without_improvement = 10

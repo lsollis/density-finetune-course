@@ -1,0 +1,29 @@
+# Training setting: fine-tune all layers at the fixed learning rate 10^-5, for at most 200
+# epochs.
+#
+# A copy of `all.toml` with `name`, `seeds` ([2, 3]), and `epochs` (200) changed; a test
+# checks this. The fixed-rate comparison for the second round of training, where every run
+# was capped at 200 epochs. Seed 1 is the first round's run of `all.toml`: it stopped early
+# at epoch 26, so the higher cap would not have changed it.
+# Every entry is written out on purpose: the loss, class weighting, exams used, selection
+# criterion, and stopping rule all change what is estimated, so none is left to a default.
+
+name = "all-fixed-cap200"
+variant = "all"
+seeds = [2, 3]
+
+optimizer = "adam"
+learning_rate = 1e-5
+batch_size = 4
+epochs = 200
+
+input_noise_sd = 0.01
+dropout = 0.2
+crop_shift_max = 100
+
+loss = "cross-entropy"
+class_weighting = "none"
+exams_used = "implant exams"
+
+validation_criterion = "cross-entropy"
+stop_after_epochs_without_improvement = 10

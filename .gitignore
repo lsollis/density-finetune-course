@@ -1,0 +1,47 @@
+# Data, identifiers, predictions, and trained weights never go in git.
+data/
+runs/
+outputs/
+checkpoints/
+manifests/
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.npy
+*.npz
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.dcm
+*.dicom
+*.h5
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+
+# Scripts that build the manifest on the data machine name local paths; they stay there.
+cohort/
+
+# The NYU model, cloned separately (see the README).
+third_party/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Working clutter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+Thumbs.db

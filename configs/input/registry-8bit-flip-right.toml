@@ -1,0 +1,21 @@
+# Input setting for the study's images: 8-bit copies of the presentation images.
+#
+# It follows the documented preparation of the model's training images: right views flipped
+# so that the breast is on the left in all four views; a crop 2600 high by 2000 wide from the
+# left edge, centered vertically; no resizing; each cropped image standardized by its own mean
+# and standard deviation. An image smaller than the crop makes its exam not scorable.
+#
+# The flip was confirmed from the images before this setting was used: the describe command
+# found the brighter outer third on the expected side in the images of every view and of both
+# implant statuses.
+
+name = "registry-8bit-flip-right"
+image_source = "the registry's presentation images, 8-bit copies"
+image_mode = "L"
+value_bits = 8
+limitation = "Limitation: implant exams as stored; implant-included and implant-displaced views are mixed and not marked; the proportion of each is not known."
+
+flip_views = ["R-CC", "R-MLO"]
+crop_horizontal = "left"
+smaller_image = "not scorable"
+standardize = "after crop"

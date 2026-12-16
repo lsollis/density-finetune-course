@@ -1,0 +1,29 @@
+# Training setting: fine-tune all layers.
+#
+# The optimizer, learning rate, batch size, epochs, input noise, dropout, and crop shift are
+# the values published by Geras et al. (2017, version 2), whose authors say they did not tune
+# them. The papers do not name the loss; cross-entropy is used. Within a run the checkpoint is
+# chosen by validation cross-entropy (the validation kappa at that checkpoint compares
+# variants). A run stops after 10 epochs without improvement, or at 100 epochs.
+# Every entry is written out on purpose: the loss, class weighting, exams used, selection
+# criterion, and stopping rule all change what is estimated, so none is left to a default.
+
+name = "all-published-start"
+variant = "all"
+seeds = [1, 2, 3]
+
+optimizer = "adam"
+learning_rate = 1e-5
+batch_size = 4
+epochs = 100
+
+input_noise_sd = 0.01
+dropout = 0.2
+crop_shift_max = 100
+
+loss = "cross-entropy"
+class_weighting = "none"
+exams_used = "implant exams"
+
+validation_criterion = "cross-entropy"
+stop_after_epochs_without_improvement = 10

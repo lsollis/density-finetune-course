@@ -1,0 +1,65 @@
+# The decision record: what was fixed before any paired comparison was seen.
+#
+# Copy this file, fill in every entry, and give the copy to the reading stage with
+# --decision-record. The reading stage shows no paired comparison unless every entry is filled
+# and the checksums below match the files it reads.
+#
+# It holds no key, no path, and no model output. Most entries are pasted from the records the
+# other stages print. Where a printed count says "fewer than 5", paste those words.
+
+[decision]
+date = ""                  # YYYY-MM-DD, the day this record was completed
+decided_by = ""            # who completed this record
+
+[analysis_plan]
+plan_commit = ""           # the commit of the repository holding the analysis plan, as it stood
+
+[input_setting]
+name = ""                  # run record of the inference run: "input setting" -> "name"
+file_sha256 = ""           # the same record: "input setting" -> "file sha256"
+code_commit = ""           # the same record: "code" -> "commit"
+review_note = ""           # the name of the review note for the setting
+
+[pairs_file]
+file_sha256 = ""           # pairs record: "pairs file" -> "file sha256"
+women_in_the_headline = "" # pairs record, "pairing": paired women with a primary pair, both directions together
+women_moved = ""           # pairs record, "pairing": pairs moved to exams on the same scale
+women_without_the_pairs_on_two_scales = ""  # pairs record, "pairing": pairs on the line without the
+                           # pairs on two scales, both directions (in words where the record gives words)
+
+[headline]
+line = ""                  # "all women" (the choice made on 2026-12-08), or
+                           # "without the pairs on two scales"
+sentence = ""              # the sentence that goes with the headline, word for word
+
+[yardstick]
+precision_floor = ""       # yardstick record: "the precision floor" -> "value"
+groups = ""                # the same entry: "it is"
+record_sha256 = ""         # on the server: sha256sum export/yardstick_record.json
+one_category_check = ""    # yardstick record, "the one-category check": the largest share of
+                           # the exams in one predicted category, and the kappa with its interval
+
+[reading_stage]
+code_commit = ""           # on the server: git rev-parse HEAD (the full commit, in the code repository)
+bootstrap_seed = 0         # any whole number, written here before the stage is run
+
+[limitations]
+sentences = [              # every sentence of limitation in force, word for word
+    "",
+]
+
+[statement]
+no_output_seen = ""        # a statement that no model output on a paired woman was seen
+                           # before this record was complete
+
+# For fine-tuned models only. Remove the comment marks and fill in one [[fine_tuned.runs]]
+# block for each variant and seed given to the reading stage.
+#
+# [fine_tuned]
+# split_table_sha256 = ""  # run record of a training run: "manifest" -> "file sha256"
+#
+# [[fine_tuned.runs]]
+# variant = "fc"
+# seed = 1
+# weights_sha256 = ""            # run record of the inference run with these weights: "weights" -> "file sha256"
+# training_setting_sha256 = ""   # run record of the training run: "training setting" -> "file sha256"

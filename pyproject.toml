@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "density-finetune"
+version = "0.1.0"
+description = "Inference, fine-tuning, and evaluation code for the NYU breast density classifier"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # 2.6 is the first release where torch.load defaults to weights_only=True.
+    "torch>=2.6",
+    "numpy",
+    "pillow",
+]
+
+[project.optional-dependencies]
+# scikit-learn: one test checks the kappas and AUCs against it, and is skipped without it.
+test = ["pytest>=7", "scikit-learn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
